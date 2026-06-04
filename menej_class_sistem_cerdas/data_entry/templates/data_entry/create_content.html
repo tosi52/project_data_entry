@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="alert alert-primary" role="alert">
+        <strong>Input Konten Baru</strong> (Relasi Parent-Child)
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <form method="post">
+                {% csrf_token %}
+                
+                <div class="form-group">
+                    {{ form.title|as_crispy_field }}
+                </div>
+
+                <div class="form-group">
+                    {{ form.author|as_crispy_field }}
+                </div>
+
+                <div class="form-group">
+                    {{ form.summary|as_crispy_field }}
+                </div>
+
+                <button type="submit" class="btn btn-success">Simpan Konten</button>
+                <a href="{% url 'data_entry:set_pengguna' %}" class="btn btn-secondary">Kembali</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
